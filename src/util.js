@@ -40,6 +40,32 @@ export function longestEdge(ring) {
   return ang;
 }
 
+const mix = ([x, y], [u, v], t) => [x + (u - x) * t, y + (v - y) * t];
+
+/** n evenly spaced points along a closed outline. */
+export function resample(ring, n) {
+  const at = [0], out = [];
+  ring.forEach(([x, y], i) => { const [u, v] = ring[(i + 1) % ring.length]; at.push(at[i] + Math.hypot(u - x, v - y)); });
+  for (let k = 0, i = 0; k < n; k++) {
+    const d = at.at(-1) * k / n; while (at[i + 1] <= d) i++;
+    out.push(mix(ring[i], ring[(i + 1) % ring.length], (d - at[i]) / (at[i + 1] - at[i])));
+  }
+  return out;
+}
+
+/** A coarsely traced oval as a smooth one: even points, each relaxed toward its neighbours. */
+export function oval(ring) {
+  const n = 144; let r = resample(ring, n);
+  for (let k = 0; k < 14; k++) r = r.map((p, i) => mix(p, mix(r[(i + n - 1) % n], r[(i + 1) % n], 0.5), 0.5));
+  return r;
+}
+
+/** Rounds the corners of an outline, taking at most `cut` metres off either side of each. */
+export const soften = (ring, cut = 2.5) => ring.flatMap((p, i) => {
+  const q = ring[(i + 1) % ring.length], t = Math.min(0.25, cut / (Math.hypot(q[0] - p[0], q[1] - p[1]) || 1));
+  return [mix(p, q, t), mix(q, p, t)];
+});
+
 export function canvasTexture(w, h, draw, { repeat = true } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
@@ -48,3 +74,12 @@ export function canvasTexture(w, h, draw, { repeat = true } = {}) {
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
+
+/** Soft irregular staining, tileable. */
+export const blotch = (amp, seed) => canvasTexture(256, 256, (g, w, h) => {
+  const r = rng(seed); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) {
+    const x = r() * w, y = r() * h, s = 4 + r() * 26, a = r() * amp;
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { const k = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, s); k.addColorStop(0, `rgba(70,60,30,${a})`); k.addColorStop(1, 'rgba(70,60,30,0)'); g.fillStyle = k; g.fillRect(x + dx - s, y + dy - s, s * 2, s * 2); }
+  }
+});
