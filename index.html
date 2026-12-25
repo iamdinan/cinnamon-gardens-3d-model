@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinnamon Gardens 3D – NIBM, SSC and Vidya Mawatha</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l6 3v8l-6 3-6-3V4z' fill='%23a04e22'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="scene" tabindex="0" aria-label="3D map. Drag to orbit, right-drag to pan, scroll to zoom."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="title">
+    <h1>Cinnamon Gardens</h1>
+    <p>NIBM, SSC and Vidya Mawatha, Colombo 7</p>
+  </header>
+
+  <button id="menu" type="button" aria-expanded="false" aria-controls="panel">Views</button>
+  <aside class="panel" id="panel" aria-label="Map controls">
+    <div class="group" id="views" role="group" aria-label="Go to"></div>
+    <div class="group" id="layers" role="group" aria-label="Show"></div>
+  </aside>
+
+  <button id="compass" type="button" title="Face north" aria-label="Face north"><span>N</span></button>
+  <section id="card" class="card" hidden aria-live="polite"></section>
+
+  <footer>
+    <p class="hint">Drag to orbit <i></i> Right-drag to pan <i></i> Scroll to zoom <i></i> Double-click to fly there</p>
+    <p class="credit">© OpenStreetMap contributors (ODbL), Google Open Buildings (CC BY 4.0). Footprints in the screenshot area traced from Google Maps. Roof and tree detail read from Esri / Vantor imagery, 26 Feb 2026.</p>
+  </footer>
+  <div id="problem" class="problem" role="alert" hidden></div>
+  <script>
+    // Say what went wrong instead of leaving an empty map.
+    window.mapProblem = function (kind) {
+      var box = document.getElementById('problem'), text = {
+        webgl: '<h2>Your browser can’t use 3D graphics right now</h2><p>Restart it first: type <b>chrome://restart</b> in the address bar (<b>edge://restart</b> in Edge) and press Enter. Your tabs come back, but unsaved forms don’t.</p><p>Still here afterwards? Open Settings, then System, turn on “Use graphics acceleration when available” and relaunch.</p>',
+        lost: '<h2>The browser stopped the 3D graphics</h2><p>Close other tabs that show 3D or video, then reload this page.</p><button type="button" onclick="location.reload()">Reload</button>',
+        script: '<h2>This file can’t show the map by itself</h2><p>Open <b>dist/index.html</b> instead, or run <b>npm run dev</b> and open the address it prints.</p>'
+      };
+      box.hidden = !kind; box.innerHTML = kind ? text[kind] : '';
+    };
+    addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') window.mapProblem('script'); }, true);
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
