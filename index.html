@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l6 3v8l-6 3-6-3V4z' fill='%23a04e22'/%3E%3C/svg%3E">
 </head>
 <body>
-  <canvas id="scene" tabindex="0" aria-label="3D map. Drag to orbit, right-drag to pan, scroll to zoom. With the keyboard: arrows pan, Shift and arrows orbit, plus and minus zoom."></canvas>
+  <canvas id="scene" role="img" aria-label="3D map. Drag to move, right-drag to turn and tilt, scroll to zoom. Keys: W A S D or arrows move, Q and E turn, R and F tilt, plus and minus zoom."></canvas>
   <div id="labels" aria-hidden="true"></div>
 
   <header class="title">
@@ -25,8 +25,8 @@
     <section id="card" class="card" hidden aria-live="polite"></section>
     <button id="compass" type="button" title="Face north" aria-label="Face north"><span>N</span></button>
     <footer>
-      <p class="hint mouse"><span>Drag to orbit</span> <span>Right-drag to pan</span> <span>Scroll to zoom</span> <span>Click a building for details</span> <span>Double-click to fly there</span></p>
-      <p class="hint touch"><span>Drag to orbit</span> <span>Two fingers to pan and zoom</span> <span>Tap a building for details</span></p>
+      <p class="hint mouse"><span>Drag or WASD to move</span> <span>Right-drag or Q/E to turn</span> <span>Scroll to zoom</span> <span>Click a building for details</span> <span>Double-click to fly there</span></p>
+      <p class="hint touch"><span>Drag to move</span> <span>Two fingers to turn, tilt and zoom</span> <span>Tap a building for details</span></p>
       <p class="credit">© OpenStreetMap contributors (ODbL), Google Open Buildings (CC BY 4.0). Footprints in the screenshot area traced from Google Maps. Roof and tree detail read from Esri / Vantor imagery, 26 Feb 2026.</p>
     </footer>
   </div>

@@ -1,12 +1,11 @@
 :root { --ink: #22302c; --soft: #5b6a64; --paper: #fbf9f2; --line: #d9d4c5; --cinnamon: #a04e22; font-family: Overpass, 'Segoe UI', sans-serif; color: var(--ink); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: #d3dedc; }
-#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #scene.over { cursor: pointer; }
 #scene:active { cursor: grabbing; }
 button, label { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cinnamon); outline-offset: 2px; }
-#scene:focus-visible { outline: 3px solid var(--cinnamon); outline-offset: -3px; }
 
 .title { position: fixed; left: 16px; top: 16px; padding: 12px 16px 9px; background: #fbf9f2e8; border-radius: 10px; pointer-events: none; }
 .title h1 { font-size: 26px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
@@ -64,7 +63,7 @@ footer p { padding: 6px 10px 4px; background: #fbf9f2d9; border-radius: 6px; }
 .label.green { color: #1d6b45; } .label.green i { background: #1d6b45; }
 .label.violet { color: #7434b4; } .label.violet i { background: #7434b4; }
 
-@media (max-width: 1180px) { .hint { flex: initial; } }
+@media (max-width: 1340px) { .hint { flex: initial; } .hint.mouse span:nth-child(4) { display: none; } }
 @media (max-width: 820px) {
   .title { left: 10px; top: 10px; padding: 9px 12px 6px; } .title h1 { font-size: 22px; } .title p { font-size: 13px; max-width: 170px; }
   .panel { width: 168px; right: 10px; top: 10px; } .panel button, .panel label { font-size: 13px; padding: 5px 8px 3px; }
