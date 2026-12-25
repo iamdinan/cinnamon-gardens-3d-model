@@ -4,7 +4,17 @@ A navigable 3D map of the NIBM / SSC / Vidya Mawatha block in Colombo 7, built e
 
 **Open it:** double-click `dist/index.html`. For development: `npm install`, then `npm run dev` (opens your browser). Blank map? Reload the page; if 3D graphics are turned off in the browser, the page says so.
 
-**Controls:** drag to orbit, right-drag to pan, scroll to zoom, double-click to fly to a spot, click a building for its height, footprint and data source.
+**Controls**, as in a strategy game:
+
+| | Mouse | Keys | Touch |
+|---|---|---|---|
+| Move | drag | W A S D or arrows | one finger |
+| Turn | right-drag sideways | Q and E | twist two fingers |
+| Tilt | right-drag up or down | R and F | slide two fingers up or down |
+| Zoom | scroll | + and - | pinch |
+
+Shift + drag does the same as right-drag, which helps on a touchpad. Click a building for its height, footprint and data source, double-click to fly to a spot, and click the compass to face north.
+
 **Compare with screenshot** lays the original Google Maps screenshot under see-through buildings to check the match.
 
 ## Where the map comes from
